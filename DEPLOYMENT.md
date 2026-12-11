@@ -20,21 +20,28 @@ connects the backend to the database, and applies the Prisma schema when the
 service starts.
 
 During Blueprint setup, provide `CORS_ORIGIN` as the exact Vercel production
-origin, for example `https://your-app.vercel.app` (no trailing slash). Change
-the region in `render.yaml` if you want to host the app elsewhere. The
-Blueprint uses Render's `free` plan for the API and database.
+origin, for example `https://your-app.vercel.app` (no trailing slash). Also
+provide `BOOTSTRAP_OWNER_EMAIL` and a strong `BOOTSTRAP_OWNER_PASSWORD` of at
+least 12 characters. `BOOTSTRAP_OWNER_USERNAME` defaults to `owner` and
+`BOOTSTRAP_OWNER_FULL_NAME` defaults to `Gym Owner`; change them in Render's
+Environment settings if needed. Change the region in `render.yaml` if you want
+to host the app elsewhere. The Blueprint uses Render's `free` plan for the API
+and database.
 
 The API build command is
 `npm ci --include=dev && npm run prisma:generate && npm run build`; the start
-command is `npm run prisma:push && npm start`; and Render health checks
-`/api/health`.
+command is `npm run prisma:push && npm run bootstrap:owner && npm start`; and
+Render health checks `/api/health`.
 
 On the free plan, Render does not support a pre-deploy command, so the start
 command runs `npm run prisma:push` before starting the API. This happens on
 every service start. Review schema changes carefully: `db push` is not a
-migration history and can affect existing data. The seed script is not run
-automatically because it deletes existing gym records. A new, empty database
-has no login account by default.
+migration history and can affect existing data. The bootstrap step creates the
+configured owner only when the `User` table is empty, so it is safe to run on
+every restart and does not overwrite existing accounts. If a fresh database is
+missing the bootstrap variables, the service fails before starting so the
+configuration can be corrected. The destructive demo seed script is not run
+automatically.
 
 ### Free-tier limitations
 
@@ -78,7 +85,7 @@ Check the API after deployment at
 `https://<your-render-service>.onrender.com/api/health`. It should report
 `"status": "online"` and `"database": {"connected": true}`.
 
-## 4. Deploy the frontend on Vercel
+## 3. Deploy the frontend on Vercel
 
 Import the same GitHub repository into Vercel and configure:
 
@@ -88,6 +95,10 @@ Import the same GitHub repository into Vercel and configure:
 | Framework Preset | Next.js |
 | Build Command | `npm run build` |
 | Install Command | `npm ci` |
+
+The checked-in [`frontend/vercel.json`](./frontend/vercel.json) pins the same
+framework and build settings. Root Directory must still be `frontend` because
+this repository contains both apps.
 
 Add this environment variable to the Vercel project for **Production** (and
 Preview too if previews should use the API):
@@ -99,7 +110,7 @@ NEXT_PUBLIC_API_BASE_URL=https://<your-render-service>.onrender.com/api
 `NEXT_PUBLIC_API_BASE_URL` is embedded into the frontend at build time. Set it
 before the deployment and redeploy after changing it. It must include `/api`.
 
-## 5. Allow the deployed frontend in backend CORS
+## 4. Allow the deployed frontend in backend CORS
 
 Set Render's `CORS_ORIGIN` to the exact browser origin, without a trailing
 slash. For example:
@@ -118,9 +129,10 @@ If using Vercel preview deployments, their generated hostnames differ. Add the
 specific preview origin(s) to `CORS_ORIGIN` when needed. The API intentionally
 does not allow every origin in production.
 
-## 6. Verify
+## 5. Verify
 
-1. Open the Vercel production URL and sign in.
+1. Open the Vercel production URL and sign in with the bootstrap owner email
+   and password configured in Render.
 2. Confirm dashboard data loads; if not, check the browser console, Render
    service logs, `NEXT_PUBLIC_API_BASE_URL`, and `CORS_ORIGIN`.
 3. Visit the Render `/api/health` URL and confirm the database connection.

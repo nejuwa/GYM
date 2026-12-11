@@ -13,7 +13,7 @@ services:
     region: frankfurt
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
-    startCommand: npm run prisma:push && npm start
+    startCommand: npm run prisma:push && npm run bootstrap:owner && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -31,6 +31,14 @@ services:
       - key: JWT_REFRESH_EXPIRES_IN
         value: 30d
       - key: CORS_ORIGIN
+        sync: false
+      - key: BOOTSTRAP_OWNER_EMAIL
+        sync: false
+      - key: BOOTSTRAP_OWNER_USERNAME
+        value: owner
+      - key: BOOTSTRAP_OWNER_FULL_NAME
+        value: Gym Owner
+      - key: BOOTSTRAP_OWNER_PASSWORD
         sync: false
       - key: RAG_DATA_DIR
         value: data

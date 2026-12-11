@@ -11,6 +11,7 @@
     "generate:secret": "node dist/utils/generateSecret.js",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
+    "bootstrap:owner": "node dist/bootstrapOwner.js",
     "prisma:seed": "ts-node-dev prisma/seed.ts"
   },
   "dependencies": {

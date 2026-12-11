@@ -37,6 +37,10 @@ the service restarts or redeploys.
 existing gym records before creating demo data. Do not run it against a real
 gym database.
 
+For a fresh database, set the `BOOTSTRAP_OWNER_*` variables and run
+`npm run bootstrap:owner` to create only the initial owner account. The script
+is a no-op once any user account exists.
+
 Run backend verification with:
 
 ```powershell

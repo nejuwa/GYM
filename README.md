@@ -31,6 +31,9 @@ Requirements: Node.js 20+, npm, and PostgreSQL.
    npm run prisma:push
    ```
 
+   For a fresh database, set the `BOOTSTRAP_OWNER_*` variables in `backend/.env`
+   and run `npm run bootstrap:owner` to create the initial owner account.
+
 2. Start the API in a terminal from `backend/`:
 
    ```powershell
