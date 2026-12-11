@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BarChart3, CreditCard, Dumbbell, ShieldCheck, Users } from "lucide-react";
 import { LoginForm } from "@/components/shared/login-form";
-import { Logo } from "@/components/ui/logo";
+import { LoginLogo } from "@/components/shared/login-logo";
 
 export const metadata: Metadata = {
   title: "Sign In | GYMMIS",
@@ -41,7 +41,7 @@ export default function LoginPage() {
         <div className="absolute inset-y-0 right-[-1px] w-[22%] bg-white [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
 
         <div className="relative z-10 flex w-full flex-col items-center px-10 pb-12 pt-[18vh]">
-          <Logo size="lg" variant="light" showTagline className="scale-[1.35]" />
+          <LoginLogo size="lg" variant="light" showTagline className="scale-[1.35]" />
           <div className="mt-12 text-center">
             <h1 className="text-[30px] font-bold leading-tight">
               Manage your Gym. <span className="text-[#ed1118]">Grow your business.</span>
@@ -65,7 +65,7 @@ export default function LoginPage() {
 
       <div className="relative flex min-h-screen flex-1 flex-col items-center justify-center overflow-y-auto bg-white px-5 py-10 sm:px-10">
         <div className="mb-8 lg:hidden">
-          <Logo size="md" variant="dark" showTagline />
+          <LoginLogo size="md" variant="dark" showTagline />
         </div>
         <LoginForm />
         <div className="mt-11 flex items-center gap-1 text-[10px] text-slate-500">
