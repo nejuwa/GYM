@@ -110,6 +110,11 @@ NEXT_PUBLIC_API_BASE_URL=https://<your-render-service>.onrender.com/api
 `NEXT_PUBLIC_API_BASE_URL` is embedded into the frontend at build time. Set it
 before the deployment and redeploy after changing it. It must include `/api`.
 
+To show a demo account on the login page, optionally add
+`NEXT_PUBLIC_DEMO_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD` for Production and
+Preview. Values with the `NEXT_PUBLIC_` prefix are visible in the browser, so
+use them only for disposable demo credentials — never for real secrets.
+
 ## 4. Allow the deployed frontend in backend CORS
 
 Set Render's `CORS_ORIGIN` to the exact browser origin, without a trailing

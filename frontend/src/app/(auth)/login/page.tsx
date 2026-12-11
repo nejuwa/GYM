@@ -28,8 +28,8 @@ const features = [
 
 export default function LoginPage() {
   return (
-    <div className="flex h-screen overflow-hidden bg-white">
-      <div className="relative hidden h-screen w-1/2 overflow-hidden bg-[#080808] text-white lg:flex">
+    <div className="flex min-h-screen bg-white">
+      <div className="relative hidden h-screen w-1/2 overflow-hidden bg-[#080808] text-white lg:sticky lg:top-0 lg:flex">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{
@@ -63,7 +63,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div className="relative flex h-screen flex-1 flex-col items-center justify-center overflow-hidden bg-white px-5 py-10 sm:px-10">
+      <div className="relative flex min-h-screen flex-1 flex-col items-center justify-center overflow-y-auto bg-white px-5 py-10 sm:px-10">
         <div className="mb-8 lg:hidden">
           <Logo size="md" variant="dark" showTagline />
         </div>

@@ -8,6 +8,20 @@ import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { useAuth } from "@/providers/auth-provider";
 
+const configuredDemoAccount =
+  process.env.NEXT_PUBLIC_DEMO_EMAIL && process.env.NEXT_PUBLIC_DEMO_PASSWORD
+    ? {
+        email: process.env.NEXT_PUBLIC_DEMO_EMAIL,
+        password: process.env.NEXT_PUBLIC_DEMO_PASSWORD,
+      }
+    : null;
+
+const demoAccount =
+  configuredDemoAccount ??
+  (process.env.NODE_ENV === "development"
+    ? { email: "owner@gymmis.com", password: "admin123" }
+    : null);
+
 export function LoginForm() {
   const { login } = useAuth();
   const router = useRouter();
@@ -47,6 +61,14 @@ export function LoginForm() {
     }
   };
 
+  const useDemoAccount = () => {
+    if (!demoAccount) return;
+    setUsernameOrEmail(demoAccount.email);
+    setPassword(demoAccount.password);
+    setError(null);
+    setFieldErrors({});
+  };
+
   return (
     <div className="w-full max-w-[500px] rounded-[15px] border border-slate-200/80 bg-white px-8 pb-11 pt-11 shadow-[0_3px_8px_rgba(15,23,42,0.18)] sm:px-8 sm:pt-12">
       <div className="text-center">
@@ -62,7 +84,7 @@ export function LoginForm() {
         </Alert>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-12 space-y-6" noValidate>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-6" noValidate>
         <Input
           id="username"
           label="Login Identifier (User Name)"
@@ -89,7 +111,7 @@ export function LoginForm() {
             className="h-10 rounded-[6px] border-slate-300 px-3 text-[12px] shadow-none placeholder:text-slate-300 focus:border-slate-400 focus:ring-1 focus:ring-slate-200"
             containerClassName="space-y-1.5"
           />
-          <div className="pt-4 text-right">
+          <div className="pt-2 text-right">
             <button
               type="button"
               className="text-[12px] font-medium text-[#ed1118] transition-colors hover:text-[#bd0b10] focus:outline-none focus-visible:underline"
@@ -110,23 +132,31 @@ export function LoginForm() {
         </Button>
       </form>
 
-      {process.env.NODE_ENV === "development" && (
-        <div className="mt-6 rounded-xl border border-border bg-slate-50 p-4 text-left">
-          <p className="text-sm font-semibold text-slate-800">Demo account</p>
-          <dl className="mt-2 space-y-1 text-xs text-slate-600">
-            <div className="flex gap-2">
-              <dt className="font-medium">Email:</dt>
-              <dd>owner@gymmis.com</dd>
+      {demoAccount && (
+        <div className="mt-6 rounded-xl border border-red-100 bg-red-50/70 p-4 text-left">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-slate-800">Demo account</p>
+              <p className="mt-1 text-xs text-slate-500">Owner access for testing</p>
             </div>
-            <div className="flex gap-2">
-              <dt className="font-medium">Password:</dt>
-              <dd>admin123</dd>
+            <Button type="button" variant="outline" size="sm" onClick={useDemoAccount} className="shrink-0">
+              Use
+            </Button>
+          </div>
+          <dl className="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
+            <div className="rounded-lg bg-white/80 px-3 py-2">
+              <dt className="font-medium text-slate-400">Email</dt>
+              <dd className="mt-0.5 break-all font-medium text-slate-800">{demoAccount.email}</dd>
+            </div>
+            <div className="rounded-lg bg-white/80 px-3 py-2">
+              <dt className="font-medium text-slate-400">Password</dt>
+              <dd className="mt-0.5 font-medium text-slate-800">{demoAccount.password}</dd>
             </div>
           </dl>
         </div>
       )}
 
-      <div className="mt-16 flex items-center justify-center gap-2 text-[12px] text-slate-500">
+      <div className="mt-8 flex items-center justify-center gap-2 text-[12px] text-slate-500">
         <ShieldCheck className="h-[18px] w-[18px] text-slate-400" strokeWidth={1.5} />
         Secure and Trusted
       </div>
