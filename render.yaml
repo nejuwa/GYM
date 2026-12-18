@@ -13,7 +13,7 @@ services:
     region: frankfurt
     rootDir: backend
     buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
-    startCommand: npm run prisma:push && npm run bootstrap:owner && npm start
+    startCommand: npm run prisma:push && npm run bootstrap:owner && npm run ensure:demo-owner && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV

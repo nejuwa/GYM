@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -37,9 +38,16 @@ function getServerThemeSnapshot(): ThemeMode {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
+  const pathname = usePathname();
 
   useEffect(() => {
     const root = document.documentElement;
+    if (pathname.startsWith("/login")) {
+      root.dataset.theme = "light";
+      root.classList.remove("dark");
+      return;
+    }
+
     root.dataset.theme = theme;
     root.classList.toggle(
       "dark",
@@ -54,7 +62,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
     media.addEventListener("change", updateSystemTheme);
     return () => media.removeEventListener("change", updateSystemTheme);
-  }, [theme]);
+  }, [theme, pathname]);
 
   const setTheme = useCallback((nextTheme: ThemeMode) => {
     localStorage.setItem(STORAGE_KEY, nextTheme);

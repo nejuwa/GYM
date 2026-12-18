@@ -17,10 +17,7 @@ const configuredDemoAccount =
     : null;
 
 const demoAccount =
-  configuredDemoAccount ??
-  (process.env.NODE_ENV === "development"
-    ? { email: "owner@gymmis.com", password: "admin123" }
-    : null);
+  configuredDemoAccount ?? { email: "owner@gymmis.com", password: "admin123" };
 
 export function LoginForm() {
   const { login } = useAuth();

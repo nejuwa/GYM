@@ -39,7 +39,9 @@ gym database.
 
 For a fresh database, set the `BOOTSTRAP_OWNER_*` variables and run
 `npm run bootstrap:owner` to create only the initial owner account. The script
-is a no-op once any user account exists.
+is a no-op once any user account exists. `npm run ensure:demo-owner` creates the
+public demo login `owner@gymmis.com` / `admin123` only when that email is not
+already registered; do not enable it for a real production system.
 
 Run backend verification with:
 

@@ -30,7 +30,7 @@ and database.
 
 The API build command is
 `npm ci --include=dev && npm run prisma:generate && npm run build`; the start
-command is `npm run prisma:push && npm run bootstrap:owner && npm start`; and
+command is `npm run prisma:push && npm run bootstrap:owner && npm run ensure:demo-owner && npm start`; and
 Render health checks `/api/health`.
 
 On the free plan, Render does not support a pre-deploy command, so the start
@@ -40,8 +40,12 @@ migration history and can affect existing data. The bootstrap step creates the
 configured owner only when the `User` table is empty, so it is safe to run on
 every restart and does not overwrite existing accounts. If a fresh database is
 missing the bootstrap variables, the service fails before starting so the
-configuration can be corrected. The destructive demo seed script is not run
-automatically.
+configuration can be corrected. The demo-owner step creates
+`owner@gymmis.com` only if that email does not already exist; it does not wipe
+or overwrite existing accounts. The destructive demo seed script is not run
+automatically. The login page shows the seed demo credentials
+`owner@gymmis.com` / `admin123` by default — treat them as public demo access
+and remove or override them for a real production system.
 
 ### Free-tier limitations
 
@@ -110,10 +114,13 @@ NEXT_PUBLIC_API_BASE_URL=https://<your-render-service>.onrender.com/api
 `NEXT_PUBLIC_API_BASE_URL` is embedded into the frontend at build time. Set it
 before the deployment and redeploy after changing it. It must include `/api`.
 
-To show a demo account on the login page, optionally add
+The login page shows the seed demo account `owner@gymmis.com` / `admin123` by
+default. To override those displayed credentials, add
 `NEXT_PUBLIC_DEMO_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD` for Production and
-Preview. Values with the `NEXT_PUBLIC_` prefix are visible in the browser, so
-use them only for disposable demo credentials — never for real secrets.
+Preview. The variable names must match exactly, and the frontend must be
+redeployed after adding them because `NEXT_PUBLIC_` values are embedded at
+build time. Values with the `NEXT_PUBLIC_` prefix are visible in the browser,
+so use them only for disposable demo credentials — never for real secrets.
 
 ## 4. Allow the deployed frontend in backend CORS
 

@@ -12,6 +12,7 @@
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
     "bootstrap:owner": "node dist/bootstrapOwner.js",
+    "ensure:demo-owner": "node dist/ensureDemoOwner.js",
     "prisma:seed": "ts-node-dev prisma/seed.ts"
   },
   "dependencies": {
